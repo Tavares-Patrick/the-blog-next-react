@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Blog
 
-## Getting Started
+A blog application built with Next.js, React and TypeScript. The project explores server-side data access, asynchronous components and reusable editorial UI, combining the Next.js App Router with a responsive layout styled using Tailwind CSS.
 
-First, run the development server:
+## Features
+
+- Featured article and a responsive grid of published posts.
+- Reusable components for cover images, titles, excerpts and publication dates.
+- Asynchronous React Server Components with Suspense loading boundaries.
+- Cached data queries using React's cache function.
+- Typed repository interface with a JSON-backed implementation and publication filtering.
+- Next.js Image and Link components for cover images and article navigation.
+- Shared page layout with a header, footer and metadata configuration.
+- Localized date formatting for Brazilian Portuguese.
+
+The interface is currently in Brazilian Portuguese.
+
+## Tech stack
+
+| Technology | Purpose |
+| --- | --- |
+| Next.js 15 | App Router, server components and metadata |
+| React 19 | Component-based UI, Suspense and caching |
+| TypeScript | Typed components, models and data contracts |
+| Tailwind CSS 4 | Responsive layout and styling |
+| date-fns | Localized date formatting |
+| clsx | Conditional CSS class composition |
+| Node.js file system | Local JSON data access on the server |
+| ESLint | Static code analysis |
+
+## Getting started
+
+Install a compatible Node.js version and npm, then run:
 
 ```bash
+git clone https://github.com/Tavares-Patrick/the-blog-next-react.git
+cd the-blog-next-react
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the blog.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The JSON repository supports an optional `SIMULATE_WAIT_IN_MS` environment variable to simulate data-loading latency during development. This can be used to explore the Suspense loading states; it is not required for normal use.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Available scripts
 
-## Learn More
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create the production build |
+| `npm run start` | Run the production build |
+| `npm run lint` | Run ESLint |
 
-To learn more about Next.js, take a look at the following resources:
+## Architecture
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+src/
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── globals.css
+├── components/
+│   ├── PostFeatured/
+│   ├── PostList/
+│   ├── PostCoverImage/
+│   └── PostSummary/
+├── db/seed/
+├── lib/post/
+├── models/post/
+├── repositories/post/
+└── utils/
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The home page uses independent Suspense boundaries for the featured post and article grid. Both consume a cached query that reads published posts through the repository interface. The JSON repository separates data access from the UI and includes methods for creating, updating and deleting records at the data layer.
 
-## Deploy on Vercel
+## Current limitations and future improvements
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- The data layer uses a local JSON file rather than a production database or CMS.
+- The featured article still includes placeholder content; replace it and handle an empty post collection gracefully.
+- Article links are generated from slugs; verify the article detail routes before deployment.
+- Repository mutation methods do not by themselves constitute a complete content management interface.
+- Add automated tests, verified screenshots and a live demo link.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Author
+
+**Patrick Tavares** — Front-End Developer
+
+[GitHub](https://github.com/Tavares-Patrick) · [LinkedIn](https://www.linkedin.com/in/patrick-tavares-62046a160/) · [Portfolio / TwoT](https://twot.com.br/)
